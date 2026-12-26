@@ -23,7 +23,10 @@
   --border-strong: rgba(230, 229, 226, 0.82);
   --radius-card: 1.25rem;
   --shadow-deep: 0 22px 48px rgba(4, 9, 20, 0.48);
-  --font-km: "Kantumruy Pro", "Khmer OS Battambang", "Khmer OS Siemreap", "Leelawadee UI", "Nirmala UI", system-ui, sans-serif;
+  --font-km: "Preahvihear", "Khmer OS Battambang", "Leelawadee UI", "Nirmala UI", system-ui, sans-serif;
+  --font-display-km: "Bokor", "Preahvihear", "Khmer OS Muol Light", system-ui, serif;
+  --font-display-en: "Bangers", "Preahvihear", system-ui, sans-serif;
+  --font-pixel: "Press Start 2P", ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
 *,
@@ -1448,6 +1451,126 @@ section[id] {
   }
   .cover-frame::before {
     transform: translate(5px, 6px) rotate(0.8deg);
+  }
+}
+
+/* ==========================================================================
+   Typography Pairing — Preahvihear / Bokor / Bangers / Press Start 2P
+   ========================================================================== */
+
+/* 1. Preahvihear: clean Khmer body & UI (inherited from body --font-km) */
+.preahvihear-regular {
+  font-family: var(--font-km);
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* 2. Bokor: heritage Khmer display headings (extra line-height for subscripts) */
+.bokor-regular,
+.section-title,
+.ring-info-title,
+.modal-title,
+.brand-banner-title,
+.tg-title,
+.channel-name {
+  font-family: var(--font-display-km);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.01em;
+}
+
+.section-title {
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  line-height: 1.45;
+}
+
+.ring-info-title {
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  line-height: 1.42;
+}
+
+.modal-title {
+  font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+  line-height: 1.45;
+}
+
+.brand-banner-title {
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.tg-title {
+  font-size: 1.32rem;
+  line-height: 1.4;
+}
+
+.channel-name {
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+/* 3. Bangers: bold English brand wordmark, eyebrows & book English subtitles */
+.bangers-regular,
+.brand-title,
+.section-eyebrow,
+.ring-info-en,
+.slide-title-en {
+  font-family: var(--font-display-en);
+  font-weight: 400;
+  font-style: normal;
+}
+
+.brand-title {
+  font-size: 1.38rem;
+  letter-spacing: 0.07em;
+  line-height: 1.05;
+}
+
+.section-eyebrow {
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+}
+
+.ring-info-en,
+.slide-title-en {
+  font-size: 1.08rem;
+  letter-spacing: 0.05em;
+}
+
+/* 4. Press Start 2P: retro pixel accents for small counters, handles & tags */
+.press-start-2p-regular,
+.slider-counter,
+.tg-handle,
+.status-tag {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-style: normal;
+}
+
+.slider-counter {
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+}
+
+.tg-handle {
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+.status-tag {
+  font-size: 0.56rem;
+  letter-spacing: 0.04em;
+  padding: 0.28rem 0.6rem;
+}
+
+@media (max-width: 560px) {
+  .brand-title {
+    font-size: 1.2rem;
+  }
+  .tg-handle {
+    font-size: 0.6rem;
+    word-break: break-all;
   }
 }
 
