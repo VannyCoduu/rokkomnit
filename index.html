@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROKKOMNIT (រកគំនិត) — សៀវភៅសំឡេង, YouTube & Telegram Bot</title>
+  <meta name="description" content="ROKKOMNIT (រកគំនិត)៖ ប្រមូលផ្តុំសៀវភៅសំឡេង ចំណេះដឹង វិទ្យាសាស្ត្រ ប្រវត្តិសាស្ត្រ ជំនួញ ឆានែល YouTube សម្រាយរឿង @rokroeungofficial និង Telegram Bot @ROKREURNGBOT។" />
+
+  <!-- Open Graph / Facebook / Telegram Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vannycoduu.github.io/rokkomnit/" />
+  <meta property="og:title" content="ROKKOMNIT (រកគំនិត) — មជ្ឈមណ្ឌលសៀវភៅសំឡេង និងចំណេះដឹង" />
+  <meta property="og:description" content="ភ្ជាប់ទៅកាន់ YouTube សម្រាយរឿង @rokroeungofficial, Facebook Page ROKKOMNIT, កម្រងសៀវភៅសំឡេង និង Telegram Bot @ROKREURNGBOT។" />
+  <meta property="og:image" content="https://vannycoduu.github.io/rokkomnit/assets/og-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0E1528" />
+
+  <link rel="icon" type="image/webp" href="assets/logo-rokkomnit.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Decorative Cover-inspired Background -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="dot-grid dot-grid--tr"></div>
+    <div class="dot-grid dot-grid--bl"></div>
+    <svg class="trail-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <path d="M -20 190 C 260 120, 320 340, 620 280 C 890 220, 1080 90, 1460 170" fill="none" stroke="#E6E5E2" stroke-width="1.6" stroke-dasharray="7 10" />
+      <path d="M -30 740 C 290 650, 480 860, 860 760 C 1120 690, 1290 800, 1470 720" fill="none" stroke="#EFC378" stroke-width="1.5" stroke-dasharray="6 11" />
+    </svg>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="#top">
+        <img class="brand-logo" src="assets/logo-rokkomnit.webp" alt="Logo ROKKOMNIT" />
+        <span class="brand-text">
+          <span class="brand-title">ROKKOMNIT</span>
+          <span class="brand-sub">រកគំនិត • សៀវភៅសំឡេង</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#featured-books">សៀវភៅពិសេស</a>
+        <a href="#connect">បណ្តាញទំនាក់ទំនង</a>
+        <a href="#library">កម្រងសៀវភៅ</a>
+        <a class="nav-cta" href="https://t.me/ROKREURNGBOT" target="_blank" rel="noopener noreferrer">Telegram Bot</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero Auto-Slide Book Showcase -->
+    <section id="featured-books" class="hero-section" aria-label="សៀវភៅធំៗប្រចាំ ROKKOMNIT">
+      <div class="hero-top-meta">
+        <div class="hero-pill">
+          <span class="hero-pill-dot"></span>
+          <span>ROKKOMNIT • សៀវភៅសំឡេង &amp; សម្រាយរឿង</span>
+        </div>
+        <div id="topicStrip" class="topic-strip" aria-label="ប្រធានបទ"></div>
+      </div>
+
+      <div id="heroSliderShell" class="hero-3d-stage" aria-roledescription="carousel" aria-label="3D Angled Cubes Audiobook Gallery">
+        <!-- Row of 45° Tilted 3D Book-Cubes gliding smoothly -->
+        <div id="cubeRowViewport" class="cube-row-viewport">
+          <div id="cubeRowTrack" class="cube-row-track"></div>
+        </div>
+
+        <!-- Hover Preview Info Card (shown only while hovering a cover) -->
+        <div id="ringInfoPanel" class="ring-info-panel" aria-live="polite">
+          <div id="ringInfoContent" class="ring-info-content" hidden>
+            <div class="ring-info-main">
+              <div class="slide-badges">
+                <span id="ringInfoCat" class="badge-cat"></span>
+                <span id="ringInfoSeries" class="badge-series"></span>
+                <span id="ringInfoMeta" class="badge-meta" hidden></span>
+              </div>
+              <h2 id="ringInfoTitleKm" class="ring-info-title"></h2>
+              <p id="ringInfoTitleEn" class="ring-info-en"></p>
+              <p id="ringInfoSummary" class="ring-info-summary"></p>
+            </div>
+            <div class="ring-info-side">
+              <ul id="ringInfoPoints" class="slide-points"></ul>
+              <div class="ring-info-actions">
+                <button id="ringInfoOpenModal" class="btn btn-primary" type="button">មើលលម្អិតពេញ →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Controls -->
+        <div class="slider-controls">
+          <div id="sliderDots" class="slider-dots" aria-label="ជ្រើសរើសសៀវភៅ"></div>
+          <div class="slider-nav-group">
+            <span id="sliderCounter" class="slider-counter">1 / 10</span>
+            <button id="btnToggleAuto" class="icon-btn" type="button" aria-label="ផ្អាកការវិល">❚❚</button>
+            <button id="btnPrevSlide" class="icon-btn" type="button" aria-label="បង្វិលទៅឆ្វេង">‹</button>
+            <button id="btnNextSlide" class="icon-btn" type="button" aria-label="បង្វិលទៅស្តាំ">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Telegram Bot + Brand Banner + Channels -->
+    <section id="connect" class="section">
+      <div class="connect-layout">
+        <div class="cover-frame">
+          <article class="telegram-card">
+            <div class="tg-info">
+              <div class="tg-head">
+                <div class="tg-icon-box" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M21.9 4.6a1 1 0 0 0-1.3-.4L2.9 11a1 1 0 0 0 .1 1.9l4.5 1.4 1.7 5.2a1 1 0 0 0 1.7.4l2.5-2.4 4.5 3.3a1 1 0 0 0 1.6-.6l2.6-14.3a1 1 0 0 0-.2-1.3zM8.7 13.7l8.6-5.4-6.9 6.7-.3 3.1-1.4-4.4z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="tg-title">Telegram Bot — ROKREURNG</h3>
+                  <p class="tg-handle">@ROKREURNGBOT</p>
+                </div>
+              </div>
+              <p class="tg-desc">
+                ភ្ជាប់ផ្ទាល់ទៅកាន់ Bot ដើម្បីចូលមើលកញ្ចប់សៀវភៅសំឡេង (FREE PACK &amp; VIP PACK) ស្វែងរកសៀវភៅដែលចូលចិត្ត និងទទួលដំណឹងមាតិកាថ្មីៗបានភ្លាមៗ 24/7។
+              </p>
+              <div id="tgFeatures" class="tg-features"></div>
+              <div class="tg-actions">
+                <a class="btn btn-primary" href="https://t.me/ROKREURNGBOT" target="_blank" rel="noopener noreferrer">
+                  ចាប់ផ្តើមប្រើ Bot →
+                </a>
+                <button id="btnCopyTg" class="btn btn-secondary" type="button">
+                  ចម្លង @ROKREURNGBOT
+                </button>
+              </div>
+            </div>
+
+            <div class="tg-qr-box">
+              <img src="assets/telegram-qr.webp" width="560" height="560" alt="QR Code សម្រាប់ Telegram Bot @ROKREURNGBOT" loading="lazy" />
+              <span class="tg-qr-caption">ស្កេនដើម្បីបើក Bot</span>
+            </div>
+          </article>
+        </div>
+
+        <aside class="brand-banner-card">
+          <img class="brand-banner-img" src="assets/og-cover.jpg" width="1200" height="445" alt="Facebook Cover Page ROKKOMNIT" loading="lazy" />
+          <div class="brand-banner-body">
+            <h3 class="brand-banner-title">រកគំនិត — ROKKOMNIT</h3>
+            <p class="brand-banner-text">
+              ផ្ទុក និងចែករំលែកចំណេះដឹងអំពី ហិរញ្ញវត្ថុ ប្រវត្តិសាស្ត្រ បច្ចេកវិទ្យា ជីវិត សុខភាព និងសៀវភៅជំនួញ — មានទាំង <strong>FREE PACK</strong> និង <strong>VIP PACK</strong>។
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <div id="channelsGrid" class="channels-grid"></div>
+    </section>
+
+    <!-- Full Book Collection Grid -->
+    <section id="library" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Featured Collection</div>
+          <h2 class="section-title">កម្រងសៀវភៅធំៗទាំង ១០</h2>
+          <p class="section-desc">ចុចលើសៀវភៅណាមួយដើម្បីអានចំណុចសំខាន់ៗសង្ខេបជាភាសាខ្មែរ។</p>
+        </div>
+        <div id="filterTabs" class="filter-tabs" role="tablist" aria-label="ចម្រាញ់តាមប្រភេទសៀវភៅ"></div>
+      </div>
+
+      <div id="booksGrid" class="books-grid"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 ROKKOMNIT (រកគំនិត) • រក្សាសិទ្ធិគ្រប់យ៉ាង</span>
+      <div class="footer-actions">
+        <a class="footer-link" href="https://www.youtube.com/@rokroeungofficial" target="_blank" rel="noopener noreferrer">YouTube សម្រាយរឿង</a>
+        <a class="footer-link" href="https://t.me/ROKREURNGBOT" target="_blank" rel="noopener noreferrer">@ROKREURNGBOT</a>
+        <button id="btnShareSite" class="footer-link" type="button">ចម្លង Link Website</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Book Detail Modal -->
+  <div id="bookModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitleKm">
+    <div class="modal-dialog">
+      <button id="modalClose" class="icon-btn modal-close" type="button" aria-label="បិទផ្ទាំង">✕</button>
+      <div class="modal-cover">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <div class="slide-badges">
+          <span id="modalCategory" class="badge-cat"></span>
+          <span id="modalSeries" class="badge-series"></span>
+          <span id="modalMeta" class="badge-meta" hidden></span>
+        </div>
+        <h3 id="modalTitleKm" class="modal-title"></h3>
+        <p id="modalTitleEn" class="slide-title-en"></p>
+        <p id="modalSummary" class="slide-summary"></p>
+        <ul id="modalPoints" class="slide-points"></ul>
+        <div class="slide-actions">
+          <a class="btn btn-primary" href="https://t.me/ROKREURNGBOT" target="_blank" rel="noopener noreferrer">
+            ទទួលតាម Telegram Bot →
+          </a>
+        </div>
+        <p class="modal-note">
+          សង្ខេបខ្លីៗយកតែចំណុចសំខាន់ • ចង់ស្តាប់ ឬទទួលកញ្ចប់សៀវភៅពេញ សូមចុចប៊ូតុង Telegram Bot ខាងលើ។
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
