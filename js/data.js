@@ -4,6 +4,7 @@
  */
 
 const SITE_CONFIG = {
+  siteUrl: "https://vannycoduu.github.io/rokkomnit/",
   brandName: "ROKKOMNIT",
   brandNameKm: "រកគំនិត",
   tagline: "មជ្ឈមណ្ឌលសៀវភៅសំឡេង ចំណេះដឹង និងសម្រាយរឿង",

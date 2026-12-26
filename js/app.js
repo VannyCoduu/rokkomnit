@@ -564,7 +564,9 @@
   function bindFooter() {
     const shareBtn = $("#btnShareSite");
     if (shareBtn) {
-      shareBtn.addEventListener("click", () => copyText(window.location.href, "Link Website"));
+      shareBtn.addEventListener("click", () =>
+        copyText(SITE_CONFIG.siteUrl || window.location.href, "Link Website")
+      );
     }
   }
 
